@@ -2,7 +2,7 @@
     "name": "propertyinnepal/website",
     "type": "project",
     "require": {
-        "php": ">=8.2 <8.4",
+        "php": "^8.2",
         "akaunting/laravel-money": "^4.0",
         "barryvdh/laravel-dompdf": "^2.2",
         "blade-ui-kit/blade-heroicons": "^1.5",
@@ -50,6 +50,13 @@
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
         ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": [
+                "bezhansalleh/filament-google-analytics"
+            ]
+        }
     },
     "config": {
         "preferred-install": "dist",
