@@ -1,0 +1,39 @@
+# Environment secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Laravel runtime and generated files
+/bootstrap/cache/*.php
+/storage/*.key
+/storage/app/public/
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+/public/storage
+
+# Frontend build output
+/public/build/
+/public/hot
+
+# Test and coverage output
+/coverage/
+/phpunit-report.xml
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs and deployment state
+*.log
+error_log
+.ftp-deploy-sync-state.json
+.ftpquota
