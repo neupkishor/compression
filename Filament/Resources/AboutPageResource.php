@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\AboutPageResource\Pages;
+use App\Models\AboutPage;
+use Filament\Forms;
+use Filament\Forms\Components\RichEditor;
+use Filament\Notifications\Notification;
+use Filament\Resources\Form;
+use Filament\Resources\Resource;
+use Filament\Resources\Table;
+use Filament\Tables;
+use Filament\Tables\Columns\TextColumn;
+
+class AboutPageResource extends Resource
+{
+    protected static ?string $model = AboutPage::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-office-building';
+
+    protected static ?string $navigationLabel = 'About Page';
+
+    protected static ?string $navigationGroup = 'Contents';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\Textarea::make('mission')
+                    ->required()
+                    ->maxLength(245)
+                    ->columnSpanFull(),
+                Forms\Components\Textarea::make('vision')
+                    ->required()
+                    ->maxLength(245)
+                    ->columnSpanFull(),
+                RichEditor::make('description')
+                    ->required()
+                    ->maxLength(850)
+                    ->columnSpanFull(),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('mission')
+                    ->limit(40),
+                TextColumn::make('vision')
+                    ->limit(40),
+                TextColumn::make('description')
+                    ->limit(40),
+
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\DeleteBulkAction::make(),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListAboutPages::route('/'),
+            'create' => Pages\CreateAboutPage::route('/create'),
+            'edit' => Pages\EditAboutPage::route('/{record}/edit'),
+        ];
+    }
+
+    public static function canCreate(): bool
+    {
+        if (AboutPage::all()->count() > 0) {
+            Notification::make()
+                ->title('Cannot Add More Data')
+                ->send();
+
+            return false;
+        }
+
+        return true;
+    }
+}

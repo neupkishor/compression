@@ -1,0 +1,139 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\BlogResource\Pages;
+use App\Models\Blog;
+use Closure;
+use Filament\Forms\Components\Grid;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Resources\Form;
+use Filament\Resources\Resource;
+use Filament\Resources\Table;
+use Filament\Tables;
+use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
+use Illuminate\Support\Str;
+
+class BlogResource extends Resource
+{
+    protected static ?string $model = Blog::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
+
+    protected static ?string $navigationGroup = 'Blogs';
+
+    protected static ?string $navigationLabel = 'Blogs';
+
+    protected static ?int $navigationSort = 1;
+
+    protected static ?int $sort = 10;
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Grid::make(1)
+                    ->schema([
+                        SpatieMediaLibraryFileUpload::make('banner')
+                            ->required()
+                            ->image()
+                            ->conversion('thumb')
+                            ->responsiveImages(),
+                    ]),
+
+                Grid::make(2)
+                    ->schema([
+                        TextInput::make('title')
+                            ->required()
+                            ->reactive()
+                            ->afterStateUpdated(function (Closure $set, $state) {
+                                $set('slug', Str::slug($state));
+                            })
+                            ->maxLength(255),
+                        TextInput::make('slug')
+                            ->required()
+                            ->maxLength(255),
+                    ]),
+
+                RichEditor::make('body')
+                    ->columnSpanFull()
+                    ->required(),
+
+                Select::make('categories')
+                    ->relationship('categories', 'name')
+                    ->preload()
+                    ->multiple(),
+                Select::make('hashtags')
+                    ->relationship('hashtags', 'name')
+                    ->preload()
+                    ->multiple(),
+                Toggle::make('is_published')
+                    ->required(),
+                Toggle::make('is_featured')
+                    ->reactive()
+                    ->afterStateUpdated(function (Closure $set, $state) {
+                        if ($state) {
+                            $set('is_published', true);
+                        }
+                    })
+                    ->required(),
+
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                SpatieMediaLibraryImageColumn::make('banner')
+                    ->conversion('thumb'),
+                Tables\Columns\TextColumn::make('title')
+                    ->wrap(),
+                Tables\Columns\TextColumn::make('views')
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->dateTime(),
+            ])->defaultSort('created_at', 'desc')
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+                Tables\Actions\ViewAction::make(),
+                Tables\Actions\DeleteAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\DeleteBulkAction::make(),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListBlogs::route('/'),
+            'create' => Pages\CreateBlog::route('/create'),
+            'edit' => Pages\EditBlog::route('/{record}/edit'),
+        ];
+    }
+
+    protected static function getNavigationBadge(): ?string
+    {
+        $records = self::getModel()::count();
+        if ($records > 0) {
+            return (string) $records;
+        }
+
+        return null;
+    }
+}
