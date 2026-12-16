@@ -11,6 +11,8 @@
 /bootstrap/cache/*.php
 /storage/*.key
 /storage/app/public/
+/storage/debugbar/
+/storage/debugger/
 /storage/framework/cache/data/*
 /storage/framework/sessions/*
 /storage/framework/testing/*
