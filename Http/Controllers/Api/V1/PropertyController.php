@@ -164,7 +164,7 @@ class PropertyController extends Controller
         $type = $request->type;
         $pageNumber = $type === 'paginated' ? max(1, (int) $request->query('page', 1)) : 1;
         $limit = $type === 'paginated' ? 9 : 5;
-        $result = $realto->properties(['isPremium' => 'false', 'sort' => 'newest'], $pageNumber, $limit);
+        $result = $realto->properties(['isPremium' => 'false', 'sort' => 'newest'], $pageNumber, $limit, true, true);
         $items = array_map(fn (array $property) => $realto->toWebsiteProperty($property), $result['properties']);
 
         if ($type !== 'paginated') {

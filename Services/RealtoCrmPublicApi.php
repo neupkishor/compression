@@ -66,7 +66,7 @@ class RealtoCrmPublicApi
     }
 
     /** Fetch a public property page from Realto CRM using server credentials. */
-    public function properties(array $filters = [], int $page = 1, int $limit = 12, bool $includePagination = true): array
+    public function properties(array $filters = [], int $page = 1, int $limit = 12, bool $includePagination = true, bool $logResponse = false): array
     {
         if (! config('services.realto_crm.api_key')) {
             Log::warning('Realto CRM public API key is not configured.');
@@ -76,13 +76,17 @@ class RealtoCrmPublicApi
 
         $cacheKey = 'realto-properties-' . sha1(json_encode([$filters, $page, $limit, $includePagination]));
 
+        if ($logResponse) {
+            return $this->requestProperties($filters, $page, $limit, $includePagination, true);
+        }
+
         return Cache::remember($cacheKey, now()->addMinutes(5), function () use ($filters, $page, $limit, $includePagination) {
             return $this->requestProperties($filters, $page, $limit, $includePagination);
         });
     }
 
     /** Send the authenticated server-side request to Realto CRM. */
-    private function requestProperties(array $filters, int $page, int $limit, bool $includePagination): array
+    private function requestProperties(array $filters, int $page, int $limit, bool $includePagination, bool $logResponse = false): array
     {
         try {
             $response = Http::acceptJson()
@@ -98,14 +102,23 @@ class RealtoCrmPublicApi
                         : $filters
                 );
 
+            $responseContext = [
+                'filters' => $filters,
+                'page' => $page,
+                'limit' => $limit,
+                'status' => $response->status(),
+                'headers' => $response->headers(),
+                'body' => $response->body(),
+            ];
+
             if (! $response->successful()) {
-                Log::warning('Realto CRM property request failed.', [
-                    'status' => $response->status(),
-                    'headers' => $response->headers(),
-                    'body' => $response->body(),
-                ]);
+                Log::warning('Realto CRM property request failed.', $responseContext);
 
                 return $this->emptyPage($page, $limit);
+            }
+
+            if ($logResponse) {
+                Log::info('Realto CRM property response.', $responseContext);
             }
 
             $payload = $response->json('data', []);
