@@ -18,6 +18,7 @@
 /storage/framework/testing/*
 /storage/framework/views/*
 /storage/logs/*
+/storage/*
 /public/storage
 
 # Frontend build output
