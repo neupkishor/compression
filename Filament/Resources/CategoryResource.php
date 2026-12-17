@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Actions;
 use App\Filament\Resources\CategoryResource\Pages;
 use App\Models\Category;
 use Closure;

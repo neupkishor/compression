@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Actions;
 use App\Filament\Resources\CompanyDetailResource\Pages;
 use App\Models\CompanyDetail;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;

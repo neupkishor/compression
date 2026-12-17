@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use Filament\Actions;
 use App\Filament\Resources\FaqResource\Pages;
 use App\Models\FAQ;
 use Filament\Forms\Components\Textarea;
