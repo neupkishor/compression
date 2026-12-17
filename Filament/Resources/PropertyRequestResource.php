@@ -17,7 +17,7 @@ class PropertyRequestResource extends Resource
 {
     protected static ?string $model = PropertyRequest::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-download';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-arrow-down';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Customers';
 

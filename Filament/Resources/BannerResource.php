@@ -17,7 +17,7 @@ class BannerResource extends Resource
 {
     protected static ?string $model = Banner::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-view-boards';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-view-columns';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 

@@ -136,7 +136,7 @@ class PropertyResource extends Resource
                     ->multiple()
                     ->columnSpanFull()
                     ->image()
-                    ->hintIcon('heroicon-s-photograph')
+                    ->hintIcon('heroicon-s-photo')
                     ->hint('Auto watermark after image upload'),
 
                 Grid::make(4)
@@ -253,14 +253,14 @@ class PropertyResource extends Resource
                             ->required()
                             ->placeholder('E.g: Bhaisepati')
                             ->label('Property Address')
-                            ->hintIcon('heroicon-s-location-marker')
+                            ->hintIcon('heroicon-s-map-pin')
                             ->hint('Map'),
 
                         Select::make('city')
                             ->options(config('cities'))
                             ->searchable()
                             ->required()
-                            ->hintIcon('heroicon-s-location-marker')
+                            ->hintIcon('heroicon-s-map-pin')
                             ->hint('Map'),
 
                     ]),
@@ -543,7 +543,7 @@ class PropertyResource extends Resource
             ])
             ->actions([
                 Actions\Action::make('images')
-                    ->icon('heroicon-s-download')
+                    ->icon('heroicon-s-arrow-down-tray')
                     ->action(function (Model $record) {
                         $medias = $record->getMedia();
                         $fileName = 'property_images.zip';
@@ -594,7 +594,7 @@ class PropertyResource extends Resource
                     ])
                         ->withFilename('Properties_Export_' . date('Y-m-d'))
                 ])
-                    ->icon('heroicon-o-document-download')
+                    ->icon('heroicon-o-document-arrow-down')
                     ->label('Export to Excel'),
             ]);
     }

@@ -15,7 +15,7 @@ class EditProperty extends EditRecord
         return [
             Actions\DeleteAction::make(),
             Actions\Action::make('download_images')
-                ->icon('heroicon-o-cloud-download')
+                ->icon('heroicon-o-cloud-arrow-down')
                 ->tooltip('Download Watermark Image')
                 ->action(function () {
                     $record = $this->getRecord();

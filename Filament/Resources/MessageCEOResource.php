@@ -18,7 +18,7 @@ class MessageCEOResource extends Resource
 {
     protected static ?string $model = MessageCeo::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 

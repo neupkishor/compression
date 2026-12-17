@@ -17,7 +17,7 @@ class AboutPageResource extends Resource
 {
     protected static ?string $model = AboutPage::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-office-building';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-building-office';
 
     protected static ?string $navigationLabel = 'About Page';
 

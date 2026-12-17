@@ -15,7 +15,7 @@ class FaqResource extends Resource
 {
     protected static ?string $model = FAQ::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-alt-2';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-ellipsis';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 

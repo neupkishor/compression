@@ -75,7 +75,7 @@ class ContactResource extends Resource
                 Actions\Action::make('pdf')
                     ->label('PDF')
                     ->color('success')
-                    ->icon('heroicon-s-download')
+                    ->icon('heroicon-s-arrow-down-tray')
                     ->action(function (Model $record) {
                         return response()->streamDownload(function () use ($record) {
                             echo Pdf::loadHtml(
@@ -95,7 +95,7 @@ class ContactResource extends Resource
                             )->stream();
                         }, 'contacts.pdf');
                     })
-                    ->icon('heroicon-s-download')
+                    ->icon('heroicon-s-arrow-down-tray')
                     ->label('PDF')
                     ->extraAttributes(['title' => 'Download PDF']),
             ]);

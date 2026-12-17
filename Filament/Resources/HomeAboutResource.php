@@ -19,7 +19,7 @@ class HomeAboutResource extends Resource
 {
     protected static ?string $model = HomeAbout::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-library';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-rectangle-stack';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 
