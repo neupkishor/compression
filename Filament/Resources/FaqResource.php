@@ -5,9 +5,9 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\FaqResource\Pages;
 use App\Models\FAQ;
 use Filament\Forms\Components\Textarea;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 
@@ -15,9 +15,9 @@ class FaqResource extends Resource
 {
     protected static ?string $model = FAQ::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-chat-alt-2';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-alt-2';
 
-    protected static ?string $navigationGroup = 'Contents';
+    protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 
     protected static ?string $navigationLabel = 'FAQs';
 
@@ -85,7 +85,7 @@ class FaqResource extends Resource
         ];
     }
 
-    protected static function getNavigationBadge(): ?string
+    public static function getNavigationBadge(): ?string
     {
         $records = self::getModel()::count();
         if ($records > 0) {

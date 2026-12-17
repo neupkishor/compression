@@ -5,9 +5,9 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\AchievementResource\Pages;
 use App\Models\Achievement;
 use Filament\Forms;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Guava\FilamentIconPicker\Forms\IconPicker;
@@ -16,9 +16,9 @@ class AchievementResource extends Resource
 {
     protected static ?string $model = Achievement::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-star';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-star';
 
-    protected static ?string $navigationGroup = 'Contents';
+    protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 
     protected static ?int $navigationSort = 2;
 
@@ -80,7 +80,7 @@ class AchievementResource extends Resource
         ];
     }
 
-    protected static function getNavigationBadge(): ?string
+    public static function getNavigationBadge(): ?string
     {
         $records = self::getModel()::count();
         if ($records > 0) {

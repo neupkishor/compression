@@ -5,9 +5,9 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\FacilityResource\Pages;
 use App\Models\Facility;
 use Filament\Forms;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Illuminate\Support\Str;
 
@@ -15,9 +15,9 @@ class FacilityResource extends Resource
 {
     protected static ?string $model = Facility::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-collection';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-collection';
 
-    protected static ?string $navigationGroup = 'Property';
+    protected static string|\UnitEnum|null $navigationGroup = 'Property';
 
     protected static ?int $navigationSort = 3;
 
@@ -95,7 +95,7 @@ class FacilityResource extends Resource
         ];
     }
 
-    protected static function getNavigationBadge(): ?string
+    public static function getNavigationBadge(): ?string
     {
         $count = static::getModel()::count();
         return $count > 0 ? (string) $count : null;

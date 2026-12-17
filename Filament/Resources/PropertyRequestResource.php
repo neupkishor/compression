@@ -7,9 +7,9 @@ use App\Models\PropertyRequest;
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 
@@ -17,9 +17,9 @@ class PropertyRequestResource extends Resource
 {
     protected static ?string $model = PropertyRequest::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-document-download';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-download';
 
-    protected static ?string $navigationGroup = 'Customers';
+    protected static string|\UnitEnum|null $navigationGroup = 'Customers';
 
     public static function form(Form $form): Form
     {
@@ -145,7 +145,7 @@ class PropertyRequestResource extends Resource
         ];
     }
 
-    protected static function getNavigationBadge(): ?string
+    public static function getNavigationBadge(): ?string
     {
         $records = self::getModel()::count();
         if ($records > 0) {

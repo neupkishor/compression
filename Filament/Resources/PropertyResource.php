@@ -18,9 +18,9 @@ use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\CheckboxColumn;
 use Filament\Tables\Columns\SelectColumn;
@@ -40,9 +40,9 @@ class PropertyResource extends Resource
 {
     protected static ?string $model = Property::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-view-grid';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-view-grid';
 
-    protected static ?string $navigationGroup = 'Property';
+    protected static string|\UnitEnum|null $navigationGroup = 'Property';
 
     protected static ?int $navigationSort = 1;
 
@@ -606,7 +606,7 @@ class PropertyResource extends Resource
         ];
     }
 
-    protected static function getNavigationBadge(): ?string
+    public static function getNavigationBadge(): ?string
     {
         $records = self::getModel()::count();
         if ($records > 0) {

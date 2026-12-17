@@ -6,9 +6,9 @@ use App\Filament\Resources\TeamResource\Pages;
 use App\Models\Team;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -17,9 +17,9 @@ class TeamResource extends Resource
 {
     protected static ?string $model = Team::class;
 
-    protected static ?string $navigationIcon = 'heroicon-s-user-group';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-s-user-group';
 
-    protected static ?string $navigationGroup = 'Contents';
+    protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 
     public static function form(Form $form): Form
     {

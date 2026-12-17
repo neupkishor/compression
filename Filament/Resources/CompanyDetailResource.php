@@ -7,9 +7,9 @@ use App\Models\CompanyDetail;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -18,11 +18,11 @@ class CompanyDetailResource extends Resource
 {
     protected static ?string $model = CompanyDetail::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-clipboard-list';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-list';
 
     protected static ?string $navigationLabel = 'Company Details';
 
-    protected static ?string $navigationGroup = 'Contents';
+    protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 
     protected static ?string $modelLabel = 'Company Details';
 

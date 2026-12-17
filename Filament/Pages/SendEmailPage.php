@@ -17,11 +17,11 @@ class SendEmailPage extends Page implements HasForms
 {
     use InteractsWithForms;
 
-    protected static ?string $navigationIcon = 'heroicon-o-at-symbol';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-at-symbol';
 
     protected static ?string $navigationLabel = 'Send Email';
 
-    protected static string $view = 'filament.pages.send-email-page';
+    protected string $view = 'filament.pages.send-email-page';
 
     public $from;
 

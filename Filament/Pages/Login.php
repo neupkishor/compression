@@ -2,77 +2,54 @@
 
 namespace App\Filament\Pages;
 
-use App\Http\Responses\LoginResponse;
-use App\Models\User;
-use DanHarrin\LivewireRateLimiting\Exceptions\TooManyRequestsException;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\TextInput;
-use Filament\Http\Livewire\Auth\Login as FilamentLogin;
-use Illuminate\Validation\ValidationException;
-use Phpsa\FilamentPasswordReveal\Password;
+use Filament\Auth\Pages\Login as FilamentLogin;
+use Filament\Schemas\Schema;
+use Illuminate\Contracts\Auth\Authenticatable;
 
 class Login extends FilamentLogin
 {
     public function mount(): void
     {
         if (Filament::auth()->check()) {
-            redirect('/properties/create');
+            redirect()->to('/admin/properties/create');
         }
 
-        $this->form->fill();
+        parent::mount();
     }
 
-    protected function getFormSchema(): array
+    public function form(Schema $schema): Schema
     {
-        return [
+        return $schema->components([
             TextInput::make('username')
                 ->label(__('Username'))
                 ->required()
                 ->autofocus()
-                ->autocomplete(),
-            // TextInput::make('password')
-            //     ->label(__('filament::login.fields.password.label'))
-            //     ->password()
-            //     ->required(),
-            Password::make('password')->required(),
+                ->autocomplete('username'),
+            TextInput::make('password')
+                ->label(__('filament-panels::auth/pages/login.form.password.label'))
+                ->password()
+                ->revealable()
+                ->required()
+                ->autocomplete('current-password'),
             Checkbox::make('remember')
-                ->label(__('filament::login.fields.remember.label')),
+                ->label(__('filament-panels::auth/pages/login.form.remember.label')),
+        ]);
+    }
+
+    protected function getCredentialsFromFormData(#[\SensitiveParameter] array $data): array
+    {
+        return [
+            'username' => $data['username'],
+            'password' => $data['password'],
         ];
     }
 
-    public function authenticate(): ?LoginResponse
+    protected function isUserAllowedToAccessPanel(Authenticatable $user): bool
     {
-
-        try {
-            $this->rateLimit(5);
-        } catch (TooManyRequestsException $exception) {
-            throw ValidationException::withMessages([
-                'username' => __('filament::login.messages.throttled', [
-                    'seconds' => $exception->secondsUntilAvailable,
-                    'minutes' => ceil($exception->secondsUntilAvailable / 60),
-                ]),
-            ]);
-        }
-
-        $data = $this->form->getState();
-        $user = User::where('username', $data['username'])->first();
-        $role = '';
-        if ($user) {
-            $role = $user->role->name;
-        }
-
-        if ($role != 'admin' || ! Filament::auth()->attempt([
-            'username' => $data['username'],
-            'password' => $data['password'],
-        ], $data['remember'])) {
-            throw ValidationException::withMessages([
-                'username' => __('filament::login.messages.failed'),
-            ]);
-        }
-
-        session()->regenerate();
-
-        return app(LoginResponse::class);
+        return parent::isUserAllowedToAccessPanel($user)
+            && ($user->role?->name === 'admin');
     }
 }

@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\CategoryResource\RelationManagers;
 
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 
 class BlogsRelationManager extends RelationManager
@@ -12,7 +12,7 @@ class BlogsRelationManager extends RelationManager
 
     protected static ?string $recordTitleAttribute = 'title';
 
-    public static function table(Table $table): Table
+    public function table(Table $table): Table
     {
         return $table
             ->columns([

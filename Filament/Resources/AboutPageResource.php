@@ -7,9 +7,9 @@ use App\Models\AboutPage;
 use Filament\Forms;
 use Filament\Forms\Components\RichEditor;
 use Filament\Notifications\Notification;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 
@@ -17,11 +17,11 @@ class AboutPageResource extends Resource
 {
     protected static ?string $model = AboutPage::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-office-building';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-office-building';
 
     protected static ?string $navigationLabel = 'About Page';
 
-    protected static ?string $navigationGroup = 'Contents';
+    protected static string|\UnitEnum|null $navigationGroup = 'Contents';
 
     public static function form(Form $form): Form
     {

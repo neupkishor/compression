@@ -6,9 +6,9 @@ use App\Filament\Resources\CategoryResource\Pages;
 use App\Models\Category;
 use Closure;
 use Filament\Forms\Components\TextInput;
-use Filament\Resources\Form;
+use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
-use Filament\Resources\Table;
+use Filament\Tables\Table;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Support\Str;
@@ -17,9 +17,9 @@ class CategoryResource extends Resource
 {
     protected static ?string $model = Category::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-view-list';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-view-list';
 
-    protected static ?string $navigationGroup = 'Blogs';
+    protected static string|\UnitEnum|null $navigationGroup = 'Blogs';
 
     public static function form(Form $form): Form
     {
@@ -81,7 +81,7 @@ class CategoryResource extends Resource
         ];
     }
 
-    protected static function getNavigationBadge(): ?string
+    public static function getNavigationBadge(): ?string
     {
         $records = self::getModel()::count();
         if ($records > 0) {
