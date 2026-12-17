@@ -99,7 +99,11 @@ class RealtoCrmPublicApi
                 );
 
             if (! $response->successful()) {
-                Log::warning('Realto CRM property request failed.', ['status' => $response->status()]);
+                Log::warning('Realto CRM property request failed.', [
+                    'status' => $response->status(),
+                    'headers' => $response->headers(),
+                    'body' => $response->body(),
+                ]);
 
                 return $this->emptyPage($page, $limit);
             }
