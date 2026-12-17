@@ -46,6 +46,22 @@ require __DIR__.'/../vendor/autoload.php';
 
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
+// Temporary debugging endpoint: append ?__debug_logs=1 to print the Laravel log.
+if (isset($_GET['__debug_logs']) && $_GET['__debug_logs'] === '1') {
+    $logPath = storage_path('logs/laravel.log');
+
+    header('Content-Type: text/plain; charset=UTF-8');
+
+    if (! is_readable($logPath)) {
+        http_response_code(404);
+        echo "Laravel log is not readable: {$logPath}";
+        exit;
+    }
+
+    readfile($logPath);
+    exit;
+}
+
 $kernel = $app->make(Kernel::class);
 
 $response = $kernel->handle(
