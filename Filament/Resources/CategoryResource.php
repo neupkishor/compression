@@ -5,6 +5,8 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\CategoryResource\Pages;
 use App\Models\Category;
 use Closure;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema as Form;
 use Filament\Resources\Resource;
@@ -29,7 +31,7 @@ class CategoryResource extends Resource
                 TextInput::make('name')
                     ->required()
                     ->reactive()
-                    ->afterStateUpdated(function (Closure $set, $state) {
+                    ->afterStateUpdated(function (Set $set, $state) {
                         $set('slug', Str::slug($state));
                     })
                     ->maxLength(255),

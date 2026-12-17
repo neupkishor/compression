@@ -8,6 +8,8 @@ use App\Forms\Components\TiktokEmbed;
 use App\Forms\Components\YoutubeEmbed;
 use App\Models\Property;
 use Closure;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Forms\Components\Checkbox;
 use Filament\Schemas\Components\Grid;
 use Filament\Forms\Components\Hidden;
@@ -72,7 +74,7 @@ class PropertyResource extends Resource
 
     public static function form(Form $form): Form
     {
-        $youtubeLinkProcessing = function (Closure $set, $state) {
+        $youtubeLinkProcessing = function (Set $set, $state) {
             if (str_contains($state, 'youtube.com')) {
                 $state = str_replace('watch?v=', 'embed/', $state);
             } else {
@@ -85,7 +87,7 @@ class PropertyResource extends Resource
             }
         };
 
-        $tiktokLinkProcessing = function (Closure $set, $state) {
+        $tiktokLinkProcessing = function (Set $set, $state) {
 
             if (str_contains($state, 'youtube.com')) {
                 $state = str_replace('watch?v=', 'embed/', $state);
@@ -110,14 +112,14 @@ class PropertyResource extends Resource
             }
         };
 
-        $priceLink = function (Closure $set, $state) {
+        $priceLink = function (Set $set, $state) {
             $set('price', $state);
         };
-        $calling = function (Closure $set, $state) {
+        $calling = function (Set $set, $state) {
             $set('on_calling', $state);
         };
 
-        $iconsMap = function (Closure $set, $state) {
+        $iconsMap = function (Set $set, $state) {
             if (!$state) {
                 return;
             }
@@ -162,7 +164,7 @@ class PropertyResource extends Resource
                             ->required()
                             ->placeholder('E.g: Brand new 2 BHK semi-furnished apartment in Bhaisepati')
                             ->reactive()
-                            ->afterStateUpdated(function (Closure $set, $state) {
+                            ->afterStateUpdated(function (Set $set, $state) {
                                 $nameSlug = Str::slug($state);
                                 $set('slug', "{$nameSlug}");
                             })
@@ -244,8 +246,8 @@ class PropertyResource extends Resource
 
                         TextInput::make('area')
                             ->required()
-                            ->label(fn(Closure $get) => $get('type') === 'apartment' ? 'Build up Area' : 'Land Area')
-                            ->placeholder(fn(Closure $get) => $get('type') === 'apartment' ? 'E.g: 1500 sq.ft' : 'E.g: 2.5 Aana'),
+                            ->label(fn(Get $get) => $get('type') === 'apartment' ? 'Build up Area' : 'Land Area')
+                            ->placeholder(fn(Get $get) => $get('type') === 'apartment' ? 'E.g: 1500 sq.ft' : 'E.g: 2.5 Aana'),
 
                         TextInput::make('location')
                             ->required()
@@ -297,13 +299,13 @@ class PropertyResource extends Resource
                             ->schema([
                                 YoutubeEmbed::make('youtube_preview')
                                     ->hidden(
-                                        fn(Closure $get) => !str_contains($get('youtube_link'), 'youtu')
+                                        fn(Get $get) => !str_contains($get('youtube_link'), 'youtu')
                                     )
                                     ->label('Youtube Preview'),
 
                                 TiktokEmbed::make('video_preview')
                                     ->hidden(
-                                        fn(Closure $get) => !filter_var($get('video_link'), FILTER_VALIDATE_URL)
+                                        fn(Get $get) => !filter_var($get('video_link'), FILTER_VALIDATE_URL)
                                     )
                                     ->label('Video Preview'),
                             ]),
@@ -317,7 +319,7 @@ class PropertyResource extends Resource
                     ->required(),
 
                 Grid::make()
-                    ->schema(function (Closure $get) {
+                    ->schema(function (Get $get) {
                         $schema = [];
                         $numericFeatures = [
                             'bedroom',
@@ -382,7 +384,7 @@ class PropertyResource extends Resource
                     ->schema([
                         Select::make('facilities')
                             ->relationship('facilities', 'name')
-                            ->options(function (Closure $get) {
+                            ->options(function (Get $get) {
                                 // Get all available facilities from the relationship
                                 $allFacilities = \App\Models\Facility::pluck('name', 'id')->toArray();
 

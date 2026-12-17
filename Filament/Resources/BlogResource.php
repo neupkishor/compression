@@ -5,6 +5,8 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\BlogResource\Pages;
 use App\Models\Blog;
 use Closure;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Grid;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -50,7 +52,7 @@ class BlogResource extends Resource
                         TextInput::make('title')
                             ->required()
                             ->reactive()
-                            ->afterStateUpdated(function (Closure $set, $state) {
+                            ->afterStateUpdated(function (Set $set, $state) {
                                 $set('slug', Str::slug($state));
                             })
                             ->maxLength(255),
@@ -75,7 +77,7 @@ class BlogResource extends Resource
                     ->required(),
                 Toggle::make('is_featured')
                     ->reactive()
-                    ->afterStateUpdated(function (Closure $set, $state) {
+                    ->afterStateUpdated(function (Set $set, $state) {
                         if ($state) {
                             $set('is_published', true);
                         }
