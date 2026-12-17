@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Carbon;
 
 class RealtoCrmPublicApi
 {
@@ -148,6 +149,9 @@ class RealtoCrmPublicApi
         $rooms = $property['rooms'] ?? [];
         $location = $property['location'] ?? [];
         $builtArea = $property['builtArea'] ?? [];
+        $listingDate = filled($property['listingDate'] ?? null)
+            ? Carbon::parse($property['listingDate'])
+            : null;
 
         return [
             'id' => $property['id'] ?? null,
@@ -163,9 +167,8 @@ class RealtoCrmPublicApi
             'name' => $property['title'] ?? '',
             'area' => $builtArea['displayValue'] ?? $builtArea['value'] ?? $builtArea['sqft'] ?? null,
             'location' => $location['address'] ?? '',
-            'city' => $location['address'] ?? '',
+            'city' => $location['city'] ?? $location['municipality'] ?? $location['address'] ?? '',
             'price' => $financial['askingPrice'] ?? null,
-            'currency' => $financial['currency'] ?? 'NPR',
             'views' => 0,
             'description' => $property['description'] ?? '',
             'youtube_link' => null,
@@ -177,10 +180,9 @@ class RealtoCrmPublicApi
                 isset($rooms['bathrooms']) ? $rooms['bathrooms'] . ' bathrooms' : null,
             ])),
             'facilities' => [],
-            'created_at' => $property['listingDate'] ?? null,
-            'created_at_human' => null,
+            'created_at' => $listingDate?->format('F jS Y'),
+            'created_at_human' => $listingDate?->diffForHumans(),
             'images' => array_values(array_filter(array_map(fn ($photo) => $photo['url'] ?? null, $photos))),
-            'cover_image' => $cover['url'] ?? null,
             'on_calling' => false,
             'team' => null,
             'team_image' => null,

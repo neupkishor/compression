@@ -168,7 +168,7 @@ class PropertyController extends Controller
         $items = array_map(fn (array $property) => $realto->toWebsiteProperty($property), $result['properties']);
 
         if ($type !== 'paginated') {
-            return $items;
+            return response()->json(['data' => $items]);
         }
 
         return response()->json($realto->paginatedResponse($result, $items));
