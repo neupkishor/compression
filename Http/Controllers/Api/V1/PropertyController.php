@@ -230,9 +230,11 @@ class PropertyController extends Controller
             'sort' => 'newest',
         ], 1, 15);
 
+        $properties = is_array($result['properties'] ?? null) ? $result['properties'] : [];
+
         return array_map(
             fn (array $property) => $realto->toWebsiteProperty($property),
-            $result['properties']
+            array_values(array_filter($properties, 'is_array'))
         );
     }
 }
