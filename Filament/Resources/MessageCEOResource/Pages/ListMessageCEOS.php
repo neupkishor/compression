@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\MessageCEOResource\Pages;
 
 use App\Filament\Resources\MessageCEOResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListMessageCEOS extends ListRecords

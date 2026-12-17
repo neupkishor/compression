@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\FacilityResource\Pages;
 
 use App\Filament\Resources\FacilityResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateFacility extends CreateRecord

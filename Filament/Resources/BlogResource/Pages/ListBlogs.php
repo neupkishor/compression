@@ -4,7 +4,7 @@ namespace App\Filament\Resources\BlogResource\Pages;
 
 use App\Filament\Resources\BlogResource;
 use App\Filament\Widgets\BlogsOverview;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListBlogs extends ListRecords

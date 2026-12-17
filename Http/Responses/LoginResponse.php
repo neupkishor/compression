@@ -17,6 +17,6 @@ class LoginResponse implements LoginResponseContract
         // return whatever you want as url
         $url = '/admin/properties/create';
 
-        return redirect()->intended($url);
+        return redirect()->to($url);
     }
 }

@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\PropertyRequestResource\Pages;
 
 use App\Filament\Resources\PropertyRequestResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
 class EditPropertyRequest extends EditRecord

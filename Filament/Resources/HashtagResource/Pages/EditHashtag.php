@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\HashtagResource\Pages;
 
 use App\Filament\Resources\HashtagResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\EditRecord;
 
 class EditHashtag extends EditRecord

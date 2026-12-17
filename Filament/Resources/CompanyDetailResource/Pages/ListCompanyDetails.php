@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\CompanyDetailResource\Pages;
 
 use App\Filament\Resources\CompanyDetailResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListCompanyDetails extends ListRecords

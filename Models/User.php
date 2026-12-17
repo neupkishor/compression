@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -60,6 +61,14 @@ class User extends Authenticatable implements FilamentUser, HasMedia, HasAvatar
     public function canAccessFilament(): bool
     {
         return $this->role()->where('name', 'admin')->exists();
+    }
+
+    /**
+     * Determine whether the user may access the requested Filament panel.
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->canAccessFilament();
     }
 
     public function assignRole(string $role): void

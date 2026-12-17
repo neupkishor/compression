@@ -2,12 +2,11 @@
 
 namespace App\Providers\Filament;
 
-use Filament\Auth\Pages\Login;
+use App\Filament\Pages\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Navigation\NavigationItem;
 use Filament\Navigation\MenuItem;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -34,17 +33,15 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->navigationGroups(['Property', 'Blogs', 'Contents', 'Customers'])
-            ->navigationItems([
-                NavigationItem::make('Front-end')
-                    ->url('https://propertyinnepal.com.np', shouldOpenInNewTab: true)
-                    ->icon('heroicon-o-globe-alt')
-                    ->activeIcon('heroicon-s-globe-alt'),
-            ])
             ->userMenuItems([
                 MenuItem::make()
                     ->label('New Property')
                     ->url('/admin/properties/create')
                     ->icon('heroicon-o-view-grid'),
+                MenuItem::make()
+                    ->label('Front-end')
+                    ->url('https://propertyinnepal.com.np')
+                    ->icon('heroicon-o-globe-alt'),
             ])
             ->middleware([
                 EncryptCookies::class,

@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\AboutPageResource\Pages;
 
 use App\Filament\Resources\AboutPageResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListAboutPages extends ListRecords
