@@ -108,6 +108,7 @@ class PropertyController extends Controller
     }
 
     //    FOR FRONTEND
+    /** Fetch unfiltered Realto listings for the homepage's property groups. */
     public function featuredPropertiesForHomepage(RealtoCrmPublicApi $realto)
     {
         $limits = [
@@ -123,7 +124,6 @@ class PropertyController extends Controller
                 $listingType = $for === 'sale' ? 'for-sale' : 'for-rent';
                 $page = $realto->properties([
                     'listingType' => $listingType,
-                    'propertyType' => $type === 'commercialproperty' ? 'commercial' : $type,
                     'isPremium' => 'false',
                     'sort' => 'newest',
                 ], 1, $limit);
