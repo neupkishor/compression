@@ -4,7 +4,6 @@
     :label="$getLabel()"
     :label-sr-only="$isLabelHidden()"
     :hint="$getHint()"
-    :hint-action="$getHintAction()"
     :hint-color="$getHintColor()"
     :hint-icon="$getHintIcon()"
     :required="$isRequired()"
