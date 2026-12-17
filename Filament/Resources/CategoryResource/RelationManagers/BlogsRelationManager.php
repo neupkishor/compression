@@ -25,7 +25,7 @@ class BlogsRelationManager extends RelationManager
                 //
             ])
             ->actions([
-                Tables\Actions\DetachAction::make(),
+                Actions\DetachAction::make(),
             ]);
     }
 }

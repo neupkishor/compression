@@ -37,7 +37,7 @@ class AdminPanelProvider extends PanelProvider
                 MenuItem::make()
                     ->label('New Property')
                     ->url('/admin/properties/create')
-                    ->icon('heroicon-o-view-grid'),
+                    ->icon('heroicon-o-squares-2x2'),
                 MenuItem::make()
                     ->label('Front-end')
                     ->url('https://propertyinnepal.com.np')

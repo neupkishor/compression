@@ -71,8 +71,8 @@ class ContactResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\Action::make('pdf')
+                Actions\ViewAction::make(),
+                Actions\Action::make('pdf')
                     ->label('PDF')
                     ->color('success')
                     ->icon('heroicon-s-download')
@@ -83,11 +83,11 @@ class ContactResource extends Resource
                             )->stream();
                         }, 'contacts.pdf');
                     }),
-                //                Tables\Actions\EditAction::make(),
+                //                Actions\EditAction::make(),
             ])
             ->bulkActions([
-                //                Tables\Actions\DeleteBulkAction::make(),
-                Tables\Actions\BulkAction::make('pdf')
+                //                Actions\DeleteBulkAction::make(),
+                Actions\BulkAction::make('pdf')
                     ->action(function (Collection $records) {
                         return response()->streamDownload(function () use ($records) {
                             echo Pdf::loadHtml(

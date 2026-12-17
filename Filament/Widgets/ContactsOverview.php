@@ -3,7 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\Contact;
-use Filament\Tables\Actions\LinkAction;
+use Filament\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Widgets\TableWidget as BaseWidget;
 use Illuminate\Database\Eloquent\Builder;
@@ -40,7 +40,7 @@ class ContactsOverview extends BaseWidget
     protected function getTableHeaderActions(): array
     {
         return [
-            LinkAction::make('view-all')
+            Action::make('view-all')
                 ->url('/admin/contacts')
                 ->icon('heroicon-o-eye')
                 ->label('View All'),

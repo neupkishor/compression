@@ -4,7 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\PropertyRequestResource\Pages;
 use App\Models\PropertyRequest;
-use Filament\Forms\Components\Grid;
+use Filament\Schemas\Components\Grid;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema as Form;
@@ -121,11 +121,11 @@ class PropertyRequestResource extends Resource
                 //
             ])
             ->actions([
-                //                Tables\Actions\EditAction::make(),
-                Tables\Actions\ViewAction::make(),
+                //                Actions\EditAction::make(),
+                Actions\ViewAction::make(),
             ])
             ->bulkActions([
-                //                Tables\Actions\DeleteBulkAction::make(),
+                //                Actions\DeleteBulkAction::make(),
             ]);
     }
 

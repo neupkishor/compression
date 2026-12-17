@@ -3,8 +3,8 @@
 namespace App\Filament\Widgets;
 
 use App\Models\PropertyRequest;
-use Filament\Tables\Actions\LinkAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Actions\Action;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Widgets\TableWidget as BaseWidget;
 use Illuminate\Database\Eloquent\Builder;
@@ -50,7 +50,7 @@ class PropertyRequestsOverview extends BaseWidget
     protected function getTableHeaderActions(): array
     {
         return [
-            LinkAction::make('view-all')
+            Action::make('view-all')
                 ->url('/admin/property-requests')
                 ->icon('heroicon-o-eye')
                 ->label('View All'),

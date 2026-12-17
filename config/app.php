@@ -180,6 +180,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         Filament\FilamentServiceProvider::class,
+        ...(env('APP_ENV') === 'local' ? [Barryvdh\Debugbar\ServiceProvider::class] : []),
     ])->toArray(),
 
     /*

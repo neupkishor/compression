@@ -4,7 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Models\Property;
 use Closure;
-use Filament\Tables\Actions\LinkAction;
+use Filament\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Widgets\TableWidget as BaseWidget;
 use Illuminate\Database\Eloquent\Builder;
@@ -51,11 +51,11 @@ class PopularPropertiesOverview extends BaseWidget
     protected function getTableHeaderActions(): array
     {
         return [
-            LinkAction::make('add-property')
+            Action::make('add-property')
                 ->url('/admin/properties/create')
                 ->icon('heroicon-o-plus')
                 ->label('Add Property'),
-            LinkAction::make('view-all')
+            Action::make('view-all')
                 ->url('/admin/properties')
                 ->icon('heroicon-o-eye')
                 ->label('View All'),

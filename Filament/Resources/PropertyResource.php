@@ -9,7 +9,7 @@ use App\Forms\Components\YoutubeEmbed;
 use App\Models\Property;
 use Closure;
 use Filament\Forms\Components\Checkbox;
-use Filament\Forms\Components\Grid;
+use Filament\Schemas\Components\Grid;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
@@ -33,14 +33,14 @@ use Illuminate\Support\Str;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
 use pxlrbt\FilamentExcel\Columns\Column;
 use pxlrbt\FilamentExcel\Exports\ExcelExport;
-use Filament\Forms\Components\Actions\Action;
+use Filament\Actions\Action;
 use Filament\Tables\Columns\IconColumn;
 
 class PropertyResource extends Resource
 {
     protected static ?string $model = Property::class;
 
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-view-grid';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Property';
 
@@ -540,7 +540,7 @@ class PropertyResource extends Resource
                     ])->label('Property For'),
             ])
             ->actions([
-                Tables\Actions\Action::make('images')
+                Actions\Action::make('images')
                     ->icon('heroicon-s-download')
                     ->action(function (Model $record) {
                         $medias = $record->getMedia();
@@ -562,12 +562,12 @@ class PropertyResource extends Resource
                     ->hidden(function (Model $record) {
                         return $record->getMedia()->count() === 0;
                     }),
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                Actions\EditAction::make(),
+                Actions\DeleteAction::make(),
 
             ])
             ->bulkActions([
-                Tables\Actions\DeleteBulkAction::make(),
+                Actions\DeleteBulkAction::make(),
                 ExportBulkAction::make()->exports([
                     ExcelExport::make()->withColumns([
                         Column::make('s/n')
