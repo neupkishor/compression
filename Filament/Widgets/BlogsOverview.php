@@ -4,11 +4,12 @@ namespace App\Filament\Widgets;
 
 use App\Models\Blog;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
-use Filament\Widgets\StatsOverviewWidget\Card;
+use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class BlogsOverview extends BaseWidget
 {
-    protected function getCards(): array
+    /** Returns the blog statistics shown on the dashboard. */
+    protected function getStats(): array
     {
 
         $totalViews = Blog::sum('views');
@@ -16,9 +17,9 @@ class BlogsOverview extends BaseWidget
         $totalLikes = Blog::sum('likes');
 
         return [
-            Card::make('Blogs', Blog::all()->count()),
-            Card::make('Blogs Reach', $totalViews),
-            Card::make('Blogs Loved', $totalLikes),
+            Stat::make('Blogs', Blog::count()),
+            Stat::make('Blogs Reach', $totalViews),
+            Stat::make('Blogs Loved', $totalLikes),
         ];
     }
 }
